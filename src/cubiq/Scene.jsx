@@ -22,15 +22,15 @@ function archGeometry(){
 function textTexture(text,style){
  const doc=style==='document',screen=style==='screen',canvas=document.createElement('canvas');canvas.width=768;canvas.height=doc||screen?768:256;
  const ctx=canvas.getContext('2d'),lines=text.split('\n');
- ctx.fillStyle=screen?'#202d2a':doc?'#ede8dc':'#ded8cb';ctx.fillRect(0,0,768,768);
- const ink=screen?'#dfcba1':'#42463c';ctx.fillStyle=ink;
+ ctx.fillStyle=screen?'#202d2a':doc?'#d5c5aa':'#ded8cb';ctx.fillRect(0,0,768,768);
+ const ink=screen?'#dfcba1':'#171c19';ctx.fillStyle=ink;
  if(doc||screen){
-  ctx.strokeStyle=screen?'#66796b':'#bab6a8';ctx.lineWidth=2;ctx.strokeRect(30,30,708,708);
+  ctx.strokeStyle=screen?'#66796b':'#9c8965';ctx.lineWidth=2;ctx.strokeRect(30,30,708,708);
   ctx.font='19px monospace';ctx.fillText(screen?'CUBIQ / SYSTEM STUDY':'CUBIQ / PARTH SARTHI',62,75);
   ctx.fillStyle=ink;ctx.font='bold 36px sans-serif';ctx.fillText(lines[0],62,150,640);
-  ctx.fillStyle=screen?'#a0b190':'#6e715e';ctx.fillRect(62,184,70,5);
+  ctx.fillStyle=screen?'#a0b190':'#33737a';ctx.fillRect(62,184,70,5);
   lines.slice(1).forEach((l,i)=>{ctx.font='25px sans-serif';ctx.fillStyle=ink;ctx.fillText(l,62,255+i*70,640);});
-  for(let j=0;j<5;j++){ctx.fillStyle=screen?'#3a5146':'#c7c4b8';ctx.fillRect(62,520+j*26,300+(j%3)*90,5);}
+  for(let j=0;j<5;j++){ctx.fillStyle=screen?'#3a5146':'#b5a58b';ctx.fillRect(62,520+j*26,300+(j%3)*90,5);}
   if(screen){for(let j=0;j<9;j++){ctx.fillStyle=j%3?'#82967c':'#ad765b';ctx.fillRect(470+j*22,680-(j%4)*15,12,22+(j%4)*15);}}
   ctx.fillStyle=ink;ctx.font='16px monospace';ctx.fillText(screen?'CONCEPTUAL DISPLAY / NOT LIVE TELEMETRY':'SPECIFICATION / SELECT TO READ',62,700);
  }else{
@@ -58,7 +58,7 @@ function Assembly({mode,inspect,skill,milestone,mobile,reduced,paused,instant,re
    stone:new MeshStandardMaterial({color:'white',roughness:.91,metalness:0,bumpMap:noise,bumpScale:.018,roughnessMap:noise}),
    arch:new MeshStandardMaterial({color:'white',roughness:.9,bumpMap:noise,bumpScale:.012}),
    glass:new MeshPhysicalMaterial({color:'#c1cdc2',transparent:true,opacity:.23,roughness:.18,metalness:.05,depthWrite:false}),
-   glow:new MeshStandardMaterial({color:'#ffda9c',emissive:'#ffc47b',emissiveIntensity:2.1,roughness:.8,toneMapped:false}),
+   glow:new MeshStandardMaterial({color:'#ffd190',emissive:'#ffb45e',emissiveIntensity:1.7,roughness:.8,toneMapped:false}),
    leaf:new MeshStandardMaterial({color:'white',roughness:1,flatShading:true}),
    rod:new MeshStandardMaterial({color:'white',roughness:.65,metalness:.15}),
   },dummy:new Object3D()};
