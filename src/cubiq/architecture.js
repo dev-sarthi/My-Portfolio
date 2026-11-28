@@ -3,7 +3,7 @@
  * Stable type/slot identities are reused by the mechanical assembly engine.
  * No reference-image textures, generated object images, or baked model renders.
  */
-export const C={chalk:'#e7e0d3',light:'#f4f0e7',stone:'#ada89b',olive:'#747b60',clay:'#a56c4c',dark:'#383b33',brass:'#9c8965',soil:'#545344',leaf:'#72764a',lightLeaf:'#929268',glass:'#a2b2ac',glow:'#ffcf89'};
+export const C={chalk:'#b9a589',light:'#ccb999',stone:'#ada89b',olive:'#33737a',clay:'#b76843',dark:'#383b33',brass:'#9c8965',soil:'#545344',leaf:'#72764a',lightLeaf:'#929268',glass:'#a2b2ac',glow:'#ffcf89'};
 export const kinds=['stone','glass','glow','arch','leaf','rod'];
 export const capacity={stone:1300,glass:160,glow:200,arch:24,leaf:500,rod:300};
 export const techs=['React','Node.js','MongoDB','Python','FastAPI','LangChain','EJS','JWT'];
@@ -147,11 +147,10 @@ export function createArchitecture(mode,{inspect=false,skill='React',milestone=0
  }
  if(mode==='home'||mode==='about')core(mode==='about');
  if(mode==='projects'){
-  base();action='project:0';pavilion(-1.6,-1.48,.72,1.45,.95,1.25,1,'01 / STAYNEST');terrace(-1.6,-.43,1.45,1.6,.55);
-  action='project:1';pavilion(1.65,-1.48,1.2,1.3,.85,1.1,1,'02 / VOLT');
-  action='project:2';pavilion(-1.65,-1.48,-1.10,1.40,1.1,1.22,2,'03 / GIGMATCH');
-  action='project:3';pavilion(.45,-1.48,-1.05,1.35,1.05,1.25,3,'04 / RAG');
-  action='project:4';pavilion(.15,-1.48,1.25,1.12,.66,.85,1,'05 / VIGIL');
+   base();action='project:0';pavilion(-1.6,-1.48,.72,1.45,.95,1.25,1,'01 / VOLT');
+   action='project:1';pavilion(1.65,-1.48,.72,1.40,1.1,1.22,2,'02 / GIGMATCH');
+   action='project:2';pavilion(-1.65,-1.48,-1.05,1.35,1.05,1.25,3,'03 / RAG');
+   action='project:3';pavilion(.45,-1.48,-1.05,1.12,.66,.85,1,'04 / VIGIL');
   action=null;terrace(-.65,-.34,-.80,1.0,.5);stairs(1.02,-1.49,.5,.7,5,.12,.18);
   for(let j=0;j<6;j++)box([-.7+j*.23,-1.49,.1],[.20,.04,.38],C.stone);
   for(const [x,z,sc] of [[-2.30,1.65,.55],[2.25,-1.5,.7],[1.5,-.25,.48],[-.7,-1.7,.65]])plant(x,-1.51,z,sc,x*7);
@@ -227,19 +226,6 @@ export function createArchitecture(mode,{inspect=false,skill='React',milestone=0
    for(const s of [-1,1])box([p[0]+s*.48,bottom[1],bottom[2]],[.16,.07,.10],C.brass,r);
   });action=null;
  }
- if(mode==='staynest'){
-  base(4.8,3.8);action='inspect:roof';
-  pavilion(-.55,-1.48,-.15,2.15,1.25,1.9,1,'STAYNEST / RESIDENCE',false);
-  // Move roof slabs together; the inhabited lower volume stays assembled.
-  const roofY=inspect?1.15:-.31;
-  box([-.55,roofY+.10,-.15],[2.47,.16,2.22],C.chalk,[inspect?-.15:0,0,0]);
-  box([-.55,roofY+.20,-.15],[1.8,.05,1.65],C.olive,[inspect?-.15:0,0,0]);
-  action=null;
-  pavilion(1.1,-1.48,-.65,.90,.9,1.2,1);
-  terrace(-.55,-1.36,1.12,2.5,.7);stairs(.2,-1.48,1.7,1.3,3,.10,.19);
-  plant(-1.95,-1.5,1.0,.65);plant(1.85,-1.5,.8,.9);
-  arch(1.15,-1.45,.05,.75,.90,.12);
- }
  if(mode==='volt'){
   base(3.8,3.2);action='inspect:receipt';
   box([0,-1.27,0],[2.3,.55,1.8],C.chalk);
@@ -256,7 +242,7 @@ export function createArchitecture(mode,{inspect=false,skill='React',milestone=0
   glow([0,-1.57,.92],[1.7,.02,.02]);
  }
  if(mode==='gigmatch'){
-  base(5.5,3.4);action='project:2';pavilion(-1.65,-1.48,0,1.15,1.0,1.25,2,'CUSTOMERS');
+  base(5.5,3.4);action='project:1';pavilion(-1.65,-1.48,0,1.15,1.0,1.25,2,'CUSTOMERS');
   pavilion(1.65,-1.48,0,1.15,1.0,1.25,2,'WORKERS');
   action='inspect:bridge';
   box([0,inspect?1.15:-.36,0],[2.35,.14,.65],C.chalk,[0,0,inspect?.12:0]);
